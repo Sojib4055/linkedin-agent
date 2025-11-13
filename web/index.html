@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseWrite &middot; AI LinkedIn Post Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20250202" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="hero">
+      <nav class="hero__nav">
+        <div class="logo">
+          <span class="logo__mark">&#9889;</span>
+          <span>PulseWrite</span>
+        </div>
+        <div class="hero__pill">
+          <span>Realtime Groq-powered content</span>
+        </div>
+      </nav>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow">LinkedIn-ready Copy &middot; 24/7</p>
+        <h1>Create scroll-stopping LinkedIn posts in seconds.</h1>
+        <p class="hero__description">
+          Craft thoughtful, on-brand posts with a single topic prompt. Our AI
+          understands tone, keeps things professional, and delivers content your
+          network actually wants to read.
+        </p>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="card generator-card">
+        <header class="card__header">
+          <div>
+            <p class="eyebrow">Input</p>
+            <h2>Describe the topic</h2>
+          </div>
+          <span class="status-badge" id="statusBadge" data-state="ready">Standing by</span>
+        </header>
+
+        <form id="generatorForm" class="generator-form">
+          <label for="topic">What should we write about?</label>
+          <input
+            id="topic"
+            name="topic"
+            type="text"
+            placeholder="e.g., Build trust fast when selling AI products"
+            required
+          />
+
+          <label for="language">Pick a language</label>
+          <div class="select-wrapper">
+            <select id="language" name="language">
+              <option value="English">English</option>
+              <option value="Bengali">Bengali</option>
+              <option value="Spanish">Spanish</option>
+            </select>
+            <span class="select-icon">&#9662;</span>
+          </div>
+
+          <div class="helper-text">
+            Hot tip: be specific about the audience or desired takeaway for
+            stronger posts.
+          </div>
+
+          <button id="generateBtn" type="submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn-label">Generate Post</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="card result-card">
+        <header class="card__header">
+          <div>
+            <p class="eyebrow">Output</p>
+            <h2>Your LinkedIn post</h2>
+          </div>
+          <button id="copyBtn" class="ghost-button" type="button" disabled>
+            Copy
+          </button>
+        </header>
+
+        <div class="result-wrapper">
+          <div class="result-shimmer" aria-hidden="true"></div>
+          <article id="output" class="result" tabindex="0" aria-live="polite">
+            Your post will appear here. Need inspiration? Try &ldquo;Storytelling frameworks for engineering leaders.&rdquo;
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="app.js?v=20250202"></script>
+  </body>
+</html>
